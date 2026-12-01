@@ -487,6 +487,205 @@ export const MATCH = {
   closing: 'Match ID runs on iPhone and Android.',
   appstore: '',
   play: '',
+  next: { name: 'sortID', line: 'Recurring jobs on the premises', href: 'sortid.html', img: 'img/d/sortid/card.jpg' },
+};
+
+/* ---------- the three companyID tools: working prototypes, shown with invented data ---------- */
+export const SORTID = {
+  slug: 'sortid',
+  title: 'sortID',
+  h1: ['sort', 'ID'],
+  c: ['#57D076', '#1F6B52', '#0C2421'],
+  sum: 'sortID keeps every recurring job on a business’s premises in one place: fire extinguishers, the electrical board, pest control, the forklift’s examination. It knows when each one is due, who does it and whether the certificate came back, so nothing depends on one person remembering.',
+  facts: [['Sector', 'Facilities and compliance'], ['Role', 'Research, design and build'], ['Stage', 'Working prototype']],
+  cover: {
+    kind: 'fade',
+    hold: 2200,
+    screens: [{ img: 'home.jpg', alt: 'sortID home: what is due and what is late' }, { img: 'rings.jpg', alt: 'Upcoming services, one ring per job' }],
+  },
+  sections: [
+    {
+      h: 'Nothing forgotten',
+      blocks: [
+        {
+          id: 'b-due',
+          side: 'r',
+          title: 'What is due, and what is late',
+          text: 'A manager opening the app should not have to search. I put the late jobs at the top in red, with the number of days they are overdue, and the ones coming up below them by date. The day’s question, what needs doing, is answered before the first scroll.',
+          screens: [{ img: 'home.jpg', alt: 'Due soon: overdue jobs first' }, { img: 'job.jpg', alt: 'One job opened: due date, provider, legal requirement' }],
+          steps: [['h', 1600], ['g', 1], ['h', 2600]],
+          dur: 4800,
+        },
+        {
+          id: 'b-areas',
+          side: 'l',
+          title: 'Seven areas, one record',
+          text: 'Every recurring job belongs to one of seven areas, from safety and fire to climate and plumbing. On the first day the business picks its type and a ready list of 49 jobs arrives, each with how often it falls due. Each area gets its own page, and a ring for every service fills as its date comes closer.',
+          screens: [{ img: 'area.jpg', alt: 'Safety and fire: one ring per upcoming service' }, { img: 'rings.jpg', alt: 'Upcoming services across the premises' }],
+          steps: [['h', 2200], ['f', 1], ['h', 2600]],
+          dur: 5400,
+        },
+      ],
+    },
+    {
+      h: 'Closed with proof',
+      blocks: [
+        {
+          id: 'b-done',
+          side: 'r',
+          title: 'Done means the certificate is here',
+          text: 'A contractor saying a job is finished is not the same as the job being finished. A legal job stays open until its certificate is attached, and marking a visit done asks for the day it really happened. The next dates are worked out from there, so the record always matches the premises.',
+          screens: [{ img: 'job.jpg', alt: 'A fire alarm service, due in two days' }, { img: 'done.jpg', alt: 'Marking the visit done, with the legal requirement shown' }],
+          steps: [['h', 1600], ['g', 1], ['h', 3000]],
+          dur: 5200,
+        },
+        {
+          id: 'b-new',
+          side: 'l',
+          title: 'Reminders that outlive the person',
+          text: 'When the one person who remembered the fire alarm test leaves, the knowledge usually leaves with them. A job in sortID belongs to a role, not a name, so whoever takes the role inherits the dates. Adding a new job takes one form: the area, the provider and how often.',
+          screens: [{ img: 'how.jpg', alt: 'How it works: the job reminds you when it is due' }, { img: 'new.jpg', alt: 'A new recurring job' }],
+          steps: [['h', 2200], ['g', 1], ['h', 2600]],
+          dur: 5200,
+        },
+      ],
+    },
+  ],
+  colours: [
+    ['Deep pine', '#0C2421'],
+    ['Ribbon green', '#57D076'],
+    ['Late red', '#E5604F'],
+    ['Glass slate', '#2E3B44'],
+  ],
+  closing: 'sortID is a working prototype, shown here with invented data. A web panel for managers runs on the same records.',
+  appstore: '',
+  play: '',
+  next: { name: 'relayID', line: 'Shift handover', href: 'relayid.html', img: 'img/d/relayid/card.jpg' },
+};
+
+export const RELAYID = {
+  slug: 'relayid',
+  title: 'relayID',
+  h1: ['relay', 'ID'],
+  c: ['#E45B50', '#5B3FA8', '#1A1440'],
+  sum: 'relayID carries the handover from one shift to the next. Whoever finishes writes what was done and where they left off; whoever starts opens it first and confirms it on the spot. Cleaning, security, hotel housekeeping, reception and shop teams use the same app.',
+  facts: [['Sector', 'Facilities, hotels and retail'], ['Role', 'Research, design and build'], ['Stage', 'Working prototype']],
+  cover: {
+    kind: 'fade',
+    hold: 2200,
+    screens: [{ img: 'tasks.jpg', alt: 'A porter’s shift: tasks ticked off' }, { img: 'sheet.jpg', alt: 'The handover: what was done today, where we left off' }],
+  },
+  sections: [
+    {
+      h: 'Two questions at the end of a shift',
+      blocks: [
+        {
+          id: 'b-relay',
+          side: 'r',
+          title: 'What was done. Where we left off.',
+          text: 'Handovers are usually a chat at the door or a note nobody reads. I reduced them to two questions: what was done today and where you left off. The worker ticks their tasks through the shift, presses Relay at the end, and the answers are already half written.',
+          screens: [{ img: 'tasks.jpg', alt: 'Today’s tasks, ticked through the shift' }, { img: 'sheet.jpg', alt: 'The handover sheet' }],
+          steps: [['h', 1800], ['g', 1], ['h', 3000]],
+          dur: 5200,
+        },
+        {
+          id: 'b-takeover',
+          side: 'l',
+          title: 'The next shift confirms it',
+          text: 'A handover only counts when someone receives it. The next person opens the app and sees the previous shift first, then answers on the spot: left as told, or not, with a note or a photo. Nothing is lost between two people who never meet.',
+          screens: [{ img: 'takeover.jpg', alt: 'Reception: notes pinned from the previous shift' }, { img: 'how.jpg', alt: 'How relayID works' }],
+          steps: [['h', 2400], ['f', 1], ['h', 2400]],
+          dur: 5200,
+        },
+      ],
+    },
+    {
+      h: 'One app for every kind of shift',
+      blocks: [
+        {
+          id: 'b-places',
+          side: 'r',
+          title: 'Rooms, areas, rounds and lists',
+          text: 'A housekeeper works through rooms, a cleaner through areas on a map, a guard through rounds, a shop through opening and closing lists. Each gets the block that fits their work, on the same home screen with the same Relay button, so one team can cover many kinds of site.',
+          screens: [
+            { img: 'rooms.jpg', alt: 'Housekeeping: rooms in the manager’s order' },
+            { img: 'map.jpg', alt: 'Cleaning: areas on a map, green when done' },
+            { img: 'security.jpg', alt: 'Security: checks and the incident button' },
+            { img: 'shop.jpg', alt: 'A shop’s opening list' },
+          ],
+          steps: [['h', 1500], ['f', 1], ['h', 1500], ['f', 2], ['h', 1500], ['f', 3], ['h', 1700]],
+          dur: 8000,
+        },
+        {
+          id: 'b-proof',
+          side: 'l',
+          title: 'Proof without paperwork',
+          text: 'A tick carries the time it was made, and a photo can go with it. Incidents and alarms go into a log nobody can edit or delete, and a manager can download the handover as a PDF when a client asks. There are no points or penalties: late is shown, never punished.',
+          screens: [{ img: 'proof.jpg', alt: 'Did you do it? A photo, with its time' }, { img: 'alarm.jpg', alt: 'Raising an alarm' }],
+          steps: [['h', 2200], ['f', 1], ['h', 2600]],
+          dur: 5200,
+        },
+      ],
+    },
+  ],
+  colours: [
+    ['Night violet', '#1A1440'],
+    ['Relay orange', '#F2870D'],
+    ['Coral', '#E45B50'],
+    ['Done green', '#94C9A6'],
+  ],
+  closing: 'relayID is a working prototype, shown here with invented data. A web panel for managers runs on the same records.',
+  appstore: '',
+  play: '',
+  next: { name: 'tipID', line: 'Tip records for hospitality', href: 'tipid.html', img: 'img/d/tipid/card.jpg' },
+};
+
+export const TIPID = {
+  slug: 'tipid',
+  title: 'tipID',
+  h1: ['tip', 'ID'],
+  c: ['#C8A483', '#2C4A3A', '#0C1210'],
+  sum: 'tipID keeps the record of how a café, bar or restaurant shares its tips. Till, tip box and card tips go in with their slips, the split adds up to the cent, and every member of the team sees their own share and a written notice on payout day.',
+  facts: [['Sector', 'Hospitality'], ['Role', 'Research, design and build'], ['Stage', 'Working prototype']],
+  cover: {
+    kind: 'fade',
+    hold: 2200,
+    screens: [{ img: 'home.jpg', alt: 'Your share this period' }, { img: 'chart.jpg', alt: 'Earnings over the last periods' }],
+  },
+  sections: [
+    {
+      h: 'Your share, nobody else’s',
+      blocks: [
+        {
+          id: 'b-share',
+          side: 'r',
+          title: 'Each person sees their own share',
+          text: 'Staff want to know one number and trust it. On payout day each person sees their amount and their percentage of the pool, nothing about anyone else. Past periods sit side by side, so a good week or a quiet one is easy to see.',
+          screens: [{ img: 'home.jpg', alt: 'Home: this period’s share' }, { img: 'chart.jpg', alt: 'Chart: amount per period' }],
+          steps: [['h', 2200], ['f', 1], ['h', 2600]],
+          dur: 5200,
+        },
+        {
+          id: 'b-roster',
+          side: 'l',
+          title: 'Tips next to the shifts',
+          text: 'A share means more next to the hours behind it. The roster shows a person’s week, and the period’s earnings below it split day by day by the hours they worked, so the busy Saturday explains itself.',
+          screens: [{ img: 'week.jpg', alt: 'The roster, week by week' }, { img: 'earn.jpg', alt: 'Earnings split by the hours worked' }],
+          steps: [['h', 2000], ['u', 1], ['h', 2800]],
+          dur: 5200,
+        },
+      ],
+    },
+  ],
+  colours: [
+    ['Night green', '#0C1210'],
+    ['Copper gold', '#C8A483'],
+    ['Smoke', '#1B1D21'],
+    ['Cream', '#CFC9BE'],
+  ],
+  closing: 'tipID is a working prototype, built around Ireland’s 2022 tips law, shown here with invented data. The split is managed from a web panel.',
+  appstore: '',
+  play: '',
   next: {
     name: 'Reilly Engineering',
     line: 'CNC machines, Swords',
@@ -497,4 +696,4 @@ export const MATCH = {
   },
 };
 
-export const APPS = [MASTER, PASSPATH, MATCH];
+export const APPS = [MASTER, PASSPATH, MATCH, SORTID, RELAYID, TIPID];

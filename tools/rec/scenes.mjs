@@ -114,3 +114,41 @@ scenes['reilly-parts'] = {
   },
   lead: 0.30,
 };
+
+/* ---------------- companyID showcase site: the page scrolls by itself through an eased copy of the scroll, so every scene glides the
+   native scroll position and lets the site ease after it. `sceneTop(name, t)` is where scene `name` is at t viewports. */
+const CID = 'https://companyid.ufuk.ie/';
+const sceneTop = (page, name, t) => page.evaluate(([n, tt]) => { const s = scenes.find((x) => x.name === n); return Math.round(s.top + tt * innerHeight); }, [name, t]);
+const cidGlide = async (page, mark, name, a, b, ms) => { const y0 = await sceneTop(page, name, a), y1 = await sceneTop(page, name, b); mark('go'); await glideScroll(page, y0, y1, ms, 'inout'); await sleep(1400); };
+
+/* the cover: the logo builds, then the first line comes in over the warehouse clip */
+scenes['companyid-hero'] = {
+  name: 'hero', slug: 'companyid', url: CID, width: 1440, height: 900, seconds: 9.5, fromLoad: true,
+  async setup() {},
+  async act(page, mark) { await page.goto(CID, { waitUntil: 'commit' }); mark('commit'); await sleep(4600); await cidGlide(page, mark, 'Intro', 0, 1.0, 3600); },
+  trim: () => 0.4,
+};
+/* "Four tools. One roof.": the columns rise in, then the KUS logo flies up into the header as its chapter begins */
+scenes['companyid-tools'] = {
+  name: 'tools', slug: 'companyid', url: CID, width: 1440, height: 900, seconds: 8.4,
+  async setup(page) { await sleep(5200); await page.evaluate((y) => scrollTo(0, y), await sceneTop(page, 'Tools', 0.0)); await sleep(2600); },
+  async act(page, mark) { await sleep(400); await cidGlide(page, mark, 'Tools', 0.0, 1.62, 6400); },
+};
+/* a chapter opening: the collage arrives piece by piece, then one photo grows into the whole screen */
+scenes['companyid-chapter'] = {
+  name: 'chapter', slug: 'companyid', url: CID, width: 1440, height: 900, seconds: 8.6,
+  async setup(page) { await sleep(5200); await page.evaluate((y) => scrollTo(0, y), await sceneTop(page, 'relayID', -0.05)); await sleep(2600); },
+  async act(page, mark) { await sleep(300); await cidGlide(page, mark, 'relayID', -0.05, 2.35, 6800); },
+};
+/* the dial: each quarter brings the next screen, phone, desk, phone */
+scenes['companyid-dial'] = {
+  name: 'dial', slug: 'companyid', url: CID, width: 1440, height: 900, seconds: 9.4,
+  async setup(page) { await sleep(5200); await page.evaluate((y) => scrollTo(0, y), await sceneTop(page, 'tipID', 3.0)); await sleep(2600); },
+  async act(page, mark) { await sleep(300); await cidGlide(page, mark, 'tipID', 3.0, 6.35, 7600); },
+};
+/* the words, then the phone moves across and new words take its side */
+scenes['companyid-words'] = {
+  name: 'words', slug: 'companyid', url: CID, width: 1440, height: 900, seconds: 8.4,
+  async setup(page) { await sleep(5200); await page.evaluate((y) => scrollTo(0, y), await sceneTop(page, 'sortID', 6.45)); await sleep(2600); },
+  async act(page, mark) { await sleep(300); await cidGlide(page, mark, 'sortID', 6.45, 8.8, 6600); },
+};

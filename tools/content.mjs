@@ -19,6 +19,7 @@ const NEXT = {
   lear: { slug: 'lear', name: 'Lear Residence', sub: 'Design-build developer, Kildare', img: 'img/w/lear-1.jpg' },
   ashgrove: { slug: 'ashgrove', name: 'Ashgrove House', sub: 'Country house hotel, Kilkenny', img: 'img/w/ashgrove-1.jpg?v=2' },
   kus: { slug: 'kus', name: 'KUS', sub: 'Staff app for a distribution centre', img: 'img/d/kus/card.jpg' },
+  companyid: { slug: 'companyid', name: 'companyID', sub: 'Showcase for four workplace tools', img: 'img/w/companyid-1.jpg' },
 };
 
 
@@ -415,7 +416,7 @@ export const pages = [
   slug: 'ashgrove', title: 'Ashgrove House', name: ['Ashgrove', 'House'],
   sum: 'A Georgian country house selling themed weekends: spa by day, live music by night.',
   facts: { sector: 'Country house hotel, Kilkenny', role: 'Design and build', built: 'Figma, HTML, CSS, JavaScript' },
-  live: 'https://ashgrove.ufuk.ie', next: NEXT.brennock,
+  live: 'https://ashgrove.ufuk.ie', next: NEXT.companyid,
   fontLink: GF('family=Anton&family=Manrope:wght@400;600'),
   sections: [
     { t: 'cover', m: v('hero') },
@@ -439,5 +440,30 @@ export const pages = [
       alt: 'The Ashgrove House weekend programme on a phone: as it scrolls, the clock in the middle of the screen turns to each stop, from 16:00 on Friday to 11:00 on Sunday.' },
     { t: 'phones', h: 'On the phone', items: [{ m: ph('m1'), cap: 'Home' }, { m: ph('m2'), cap: 'Weekends' }, { m: ph('m3'), cap: 'Rooms' }] },
   ],
+},
+/* ===================================================================== COMPANYID */
+{
+  slug: 'companyid', title: 'companyID', name: ['company', 'ID'],
+  sum: 'The showcase for four tools I built for shift-based teams. One long page walks a manager through each tool the way their day runs: the place, the screens, and what changes for the team.',
+  facts: { sector: 'Software for shift-based teams, Ireland', role: 'Design, build and photography direction', built: 'HTML, CSS, JavaScript' },
+  live: 'https://companyid.ufuk.ie', next: NEXT.brennock,
+  fontLink: '',
+  sections: [
+    { t: 'cover', m: v('hero', { dark: true }) },
+    { h: 'One roof, four chapters', blocks: [
+      { side: 'r', span: 7, m: v('tools', { dark: true }), b: 'Four tools. One roof.', p: 'A visitor needs to know what is on offer before they care how any of it works. I opened with the four tools side by side, each with one line, and as the first chapter begins its logo flies up and takes the header, so the reader always knows which tool they are in.', pin: 6 },
+      { side: 'l', span: 8, m: v('chapter', { dark: true }), b: 'From the place to the product', p: 'Each chapter starts where the work happens: a warehouse, a plant room, a hotel corridor, a café. Small photos and the app’s own screens arrive at their own speeds, then one photo grows to fill the screen, and the ground takes the tool’s colour.', pin: 6 },
+      { side: 'r', span: 7, m: v('dial', { dark: true }), b: 'One screen at a time', p: 'Screens shown all at once turn into noise. A small dial draws as the reader scrolls, and each quarter brings the next screen in place of the last: the phone, the same work on the desk, then the detail. Nothing waits and nothing piles up.', pin: 6 },
+      { side: 'l', span: 7, m: v('words', { dark: true }), b: 'Words beside the screen', p: 'Every claim on the page sits next to the screen that proves it. When the words change, the phone moves to the other side, so the eye follows one thing at a time and the paragraph stays readable over a photograph.', pin: 6 },
+    ] },
+    { t: 'kit', h: 'Type and colour', fonts: [
+      { name: 'Geist', role: 'headlines and text', css: "'Geist',sans-serif", w: 400, sample: 'Run the shift.', ws: 500 },
+    ], colours: [
+      { name: 'Night', hex: '#0C0D0F' }, { name: 'Warehouse sand', hex: '#D8CDB8' },
+      { name: 'Hall violet', hex: '#8F9AEA' }, { name: 'Corridor teal', hex: '#4DB3A8' },
+    ] },
+    { t: 'phones', h: 'On the phone', items: [{ m: ph('m1'), cap: 'The start' }, { m: ph('m2'), cap: 'relayID' }, { m: ph('m3'), cap: 'tipID' }] },
+  ],
+  closing: 'The four tools are working prototypes; every screen on the site shows invented data.',
 },
 ];

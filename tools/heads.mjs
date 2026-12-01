@@ -8,7 +8,7 @@ const SITE = 'https://ufuk.ie';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pages = {
   index: { title: 'Ufuk Karakuş · Designer and developer · ufuk.ie', file: '', desc: 'Websites and software designed and built by one person, for businesses that know what they sell. Based in Ireland, working in English and Turkish.' },
-  work: { title: 'Work · ufuk.ie', file: 'work.html', desc: 'Fifteen websites, apps and systems, each designed and built for one business and how it sells.' },
+  work: { title: 'Work · ufuk.ie', file: 'work.html', desc: 'Nineteen websites, apps and systems, each designed and built for one business and how it sells.' },
   about: { title: 'About Ufuk · ufuk.ie', file: 'about.html', desc: 'Fifteen years of design, six running my own studio, now designing and building end to end in Ireland.' },
 };
 // Person and business, on the homepage and About

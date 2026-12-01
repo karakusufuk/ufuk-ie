@@ -586,7 +586,9 @@ const FOOTER = `<div class="end"><footer class="foot">
 
 /* ---------- media ---------- */
 function copyMedia(d) {
-  const slug = d.slug, srcDir = path.join(BOARD, BOARD_DIR[slug]), dest = path.join(MEDIA, slug);
+  const slug = d.slug;
+  if (!BOARD_DIR[slug]) return 0;                    /* pages made straight into site/img/d/<slug>, with no board folder */
+  const srcDir = path.join(BOARD, BOARD_DIR[slug]), dest = path.join(MEDIA, slug);
   if (!fs.existsSync(srcDir)) return 0;
   const files = new Set();
   const add = (s) => { if (s.awaits && !have(slug, s.img)) return; files.add(s.vid || s.img); if (s.poster) files.add(s.poster); };

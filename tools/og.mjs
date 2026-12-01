@@ -18,7 +18,7 @@ const css = `@font-face{font-family:B;src:url(data:font/woff2;base64,${fs.readFi
 
 const cover = (pg) => {
   const c = pg.sections.find((s) => s.t === 'cover');
-  return path.join(site, 'img/d', pg.slug, c.m.v.replace(/\.mp4$/, '.jpg'));
+  return path.join(site, 'img/d', pg.slug, (c.m.v || c.m.i).replace(/\.(mp4|jpg)$/, '.jpg'));
 };
 const asData = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64');
 
@@ -31,14 +31,16 @@ const cards = [
   })),
   ...pages.map((pg) => ({ name: pg.slug, html: projectCard(asData(cover(pg)), pg.title) })),
   // the hand-built app pages (kus.html and the three apps.mjs writes): the picture is the page's own card.jpg
-  ...[['kus', 'KUS'], ['master-id', 'Master ID'], ['passpath', 'PassPath'], ['match-id', 'Match ID']].map(([slug, title]) => ({
+  ...[['kus', 'KUS'], ['master-id', 'Master ID'], ['passpath', 'PassPath'], ['match-id', 'Match ID'], ['sortid', 'sortID'], ['relayid', 'relayID'], ['tipid', 'tipID']].map(([slug, title]) => ({
     name: slug, html: projectCard(asData(path.join(site, 'img/d', slug, 'card.jpg')), title),
   })),
 ];
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-for (const c of cards) {
+/* node og.mjs [name...]: only those cards (the others are final and stay as they are) */
+const only = process.argv.slice(2);
+for (const c of cards.filter((x) => !only.length || only.includes(x.name))) {
   await page.setContent(`<style>${css}</style>${c.html}`);
   await page.evaluate(() => document.fonts.ready);
   const png = await page.screenshot();

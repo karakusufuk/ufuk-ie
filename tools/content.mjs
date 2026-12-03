@@ -12,7 +12,7 @@ const NEXT = {
   bawn: { slug: 'bawn', name: 'Bawn Growers', sub: 'Mushroom grower, Co. Monaghan', img: 'img/d/bawn/hero.jpg' },
   fennel: { slug: 'fennel', name: 'Fennel Dental', sub: 'Dental clinic, Dublin', img: 'img/w/fennel-1.jpg' },
   kenilworth: { slug: 'kenilworth', name: 'Kenilworth Vets', sub: 'Veterinary clinic, Dublin 6', img: 'img/w/kenilworth-1.jpg' },
-  garvey: { slug: 'garvey', name: 'Garvey Lennon', sub: 'Solicitors, Dublin 2', img: 'img/w/garvey-1.jpg' },
+  garvey: { slug: 'garvey', name: 'Garvey Lennon', sub: 'Solicitors, Dublin', img: 'img/w/garvey-1.jpg' },
   tierney: { slug: 'tierney', name: 'Tierney', sub: 'Logistics recruitment, Leinster', img: 'img/w/tierney-1.jpg?v=2' },
   midland: { slug: 'midland', name: 'Midland Motors', sub: 'Used car dealer, Athlone', img: 'img/w/midland-1.jpg?v=2' },
   monument: { slug: 'monument', name: 'Monument', sub: 'Estate agency, Dublin', img: 'img/w/monument-1.jpg' },
@@ -275,7 +275,7 @@ export const pages = [
 {
   slug: 'garvey', title: 'Garvey Lennon', name: ['Garvey', 'Lennon'],
   sum: 'A law firm site that starts with the client’s story instead of the firm’s credentials, and ends with the name of the solicitor who will handle it.',
-  facts: { sector: 'Solicitors, Dublin 2', role: 'Design and build', built: 'Figma, Astro, TypeScript' },
+  facts: { sector: 'Solicitors, Dublin', role: 'Design and build', built: 'Figma, Astro, TypeScript' },
   live: 'https://garveylennon.ufuk.ie', next: NEXT.tierney,
   fontLink: '',
   sections: [

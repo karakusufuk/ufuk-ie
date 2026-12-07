@@ -536,6 +536,9 @@ ${CSS}
 :root{--c1:${d.c[0]};--c2:${d.c[1]};--c3:${d.c[2]}}
 </style>
 ${IG_HEAD('', true)}
+<!-- GoatCounter: çerezsiz ziyaret sayımı, kişisel veri tutmaz -->
+<script>window.goatcounter = { path: function (p) { return location.host + p } }</script>
+<script data-goatcounter="https://ufuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head><body>
 ${HEADER}
 <div class="veil" aria-hidden="true"></div><div class="laser" aria-hidden="true"></div>

@@ -104,6 +104,9 @@ ${headMeta({ title: docTitle, desc: pg.desc || pg.sum, file: pg.slug + '.html', 
 <link rel="stylesheet" href="fonts/fonts.css">
 ${pg.fontLink ? `<link rel="stylesheet" href="fonts/p-${pg.slug}.css">\n` : ''}<link rel="stylesheet" href="work.css">
 ${IG_HEAD('', true)}
+<!-- GoatCounter: çerezsiz ziyaret sayımı, kişisel veri tutmaz -->
+<script>window.goatcounter = { path: function (p) { return location.host + p } }</script>
+<script data-goatcounter="https://ufuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head><body>
 <header class="top"><a class="mark" href="index.html">ufuk.ie</a><nav aria-label="Main"><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
 <div class="veil" aria-hidden="true"></div><div class="laser" aria-hidden="true"></div>
@@ -160,6 +163,9 @@ ${pg.sections.some((s) => s.t === 'clock') ? '<script src="clock.js" defer></scr
 <link rel="stylesheet" href="/work.css">
 ${IG_HEAD('/')}
 <style>.nf{min-height:calc(100vh - 460px);padding-top:clamp(150px,22vh,240px);padding-bottom:clamp(72px,12vh,140px)}.nf h1{font-size:clamp(44px,7.4vw,112px);line-height:1;letter-spacing:-.035em}.nf p{display:flex;flex-wrap:wrap;gap:12px 36px;margin:44px 0 0;font-size:19px}.nf a{border-bottom:1px solid currentColor}</style>
+<!-- GoatCounter: çerezsiz ziyaret sayımı, kişisel veri tutmaz -->
+<script>window.goatcounter = { path: function (p) { return location.host + p } }</script>
+<script data-goatcounter="https://ufuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head><body>
 ${header}
 <main><section class="nf wrap"><h1>This page isn't here.</h1><p><a href="/work.html">See the work</a><a href="/index.html">Back to the start</a></p></section></main>
@@ -187,6 +193,9 @@ ${headMeta({ title: docTitle, desc, file: 'contact.html', image: 'contact' })}
 <link rel="stylesheet" href="work.css">
 ${IG_HEAD()}
 <style>main.ct{padding-top:calc(var(--head,76px) + 56px)}.ct .end{margin-top:0}.ct .foot{min-height:calc(100vh - var(--head,76px) - 56px)}</style>
+<!-- GoatCounter: çerezsiz ziyaret sayımı, kişisel veri tutmaz -->
+<script>window.goatcounter = { path: function (p) { return location.host + p } }</script>
+<script data-goatcounter="https://ufuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head><body>
 ${header}
 <main class="ct">

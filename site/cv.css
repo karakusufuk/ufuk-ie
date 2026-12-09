@@ -1,0 +1,35 @@
+/* ufuk.ie CV page: same tokens as sub.css */
+.cv-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;padding-bottom:56px;align-items:end}
+.cv-id h2{font-size:clamp(34px,3.4vw,52px);letter-spacing:-.035em;line-height:1}
+.cv-id p{margin-top:12px;font-size:19px;color:var(--ink-2)}
+.cv-id .elig{margin-top:18px}
+.elig span{background:var(--pink);color:var(--night);font-weight:500;padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cv-id .cv-contact{font-size:16px}
+.cv-contact a{border-bottom:1px solid var(--rule)}
+.cv-act{justify-self:end}
+.cv-sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px 64px;border-top:1px solid var(--rule);padding-block:44px}
+.cv-sec:last-of-type{padding-bottom:140px}
+.cv-sec h2{font-family:var(--f-body);font-weight:500;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.cv-body{display:flex;flex-direction:column;gap:14px;max-width:46em}
+.cv-body p,.cv-work li,.cv-job li{font-size:18px;line-height:1.55;color:var(--ink-2)}
+.cv-body b{color:var(--ink);font-weight:600}
+.cv-body .sub{font-size:16px}
+.cv-work{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.cv-work a b{border-bottom:1px solid var(--rule);transition:border-color .2s}
+.cv-work a:hover b{border-color:var(--ink)}
+.cv-work .note{display:block;margin-top:4px;font-size:16px}
+.more a{border-bottom:1px solid var(--ink)}
+.cv-job + .cv-job{margin-top:26px}
+.cv-job header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:6px}
+.cv-job header b{font-family:var(--f-display);font-size:22px;letter-spacing:-.02em}
+.cv-job header span{color:var(--ink-2);font-size:16px}
+.cv-job header time{margin-left:auto;color:var(--ink-2);font-size:16px;white-space:nowrap}
+.cv-job ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cv-job li{position:relative;padding-left:18px}
+.cv-job li::before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;background:var(--pink)}
+@media (max-width:900px){
+  .cv-top,.cv-sec{grid-template-columns:minmax(0,1fr)}
+  .cv-act{justify-self:start}
+  .cv-sec{gap:14px;padding-block:32px}
+  .cv-job header time{margin-left:0}
+}

@@ -551,7 +551,7 @@ ${HEADER}
 ${coverHTML}
 ${sections.join('')}
 <section class="sec wrap"><h2>Colour</h2><div class="kit"><div class="p"><small>Colour</small><div class="sw">${sw}</div></div></div></section>
-<section class="closing wrap"><p>${d.closing}</p>${stores ? `<div class="stores">${stores}</div>` : ''}</section>
+<section class="closing wrap">${d.web ? `<div><p>${d.closing}</p><p style="font-size:15px;margin-top:10px">${d.web.map(([url, ad]) => `<a style="text-decoration:underline;text-underline-offset:3px" href="${url}">${ad}</a>`).join(' · ')}</p></div>` : `<p>${d.closing}</p>`}${stores ? `<div class="stores">${stores}</div>` : ''}</section>
 <section class="next wrap" aria-label="Next project"><a href="${nx.href}"><div><small>Next project</small><b>${nx.name}</b><span>${nx.line}</span></div><div class="frame">${nxImg}</div></a></section>
 </main>
 ${FOOTER}

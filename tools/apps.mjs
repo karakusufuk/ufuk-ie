@@ -6,6 +6,7 @@
 // Media: the committed files in ../site/img/d/<slug>/ are the source of truth. When the approved boards sit next to the
 // repo (../../board/app-pages) each referenced file is copied from there if it is missing or differs; otherwise nothing is copied.
 // A screen marked `awaits` is included only if its file exists in ../site/img/d/<slug>/ (so no placeholder ever ships).
+import { seoize } from './seo.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { APPS } from './apps-content.mjs';
@@ -631,7 +632,7 @@ for (const d of APPS) {
   const copied = copyMedia(d);
   checkMedia(d);
   const html = page(d);
-  fs.writeFileSync(path.join(OUT, d.slug + '.html'), html);
+  fs.writeFileSync(path.join(OUT, d.slug + '.html'), seoize(html, d.slug + '.html'));
   const waiting = d.sections.flatMap((s) => s.blocks).flatMap((b) => b.screens).filter((s) => s.awaits);
   const shown = waiting.filter((s) => have(d.slug, s.img)).length;
   console.log(`built ${d.slug}${copied ? ` (copied ${copied} media files)` : ''}: ${waiting.length - shown} of ${waiting.length} waiting screens left out`);

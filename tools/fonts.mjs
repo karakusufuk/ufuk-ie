@@ -50,6 +50,9 @@ const perPage = {
   'master-id': [st('Inter', 'inter', [400, 500, 600, 700])],
   passpath: [st('Inter', 'inter', [400, 500, 600, 700])],
   'match-id': [st('Inter', 'inter', [400, 500, 600, 700])],
+  sortid: [st('Inter', 'inter', [400, 500, 600, 700])],
+  relayid: [st('Inter', 'inter', [400, 500, 600, 700])],
+  tipid: [st('Inter', 'inter', [400, 500, 600, 700])],
 };
 for (const [slug, parts] of Object.entries(perPage)) fs.writeFileSync(path.join(out, `p-${slug}.css`), parts.join('\n') + '\n');
 

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pages } from './content.mjs';
+import { seoize } from './seo.mjs';
 import { addSizes } from './imgsize.mjs';
 import { igBlock, IG_HEAD, IG_SCRIPT } from './ig.mjs';
 import { createRequire } from 'node:module';
@@ -141,7 +142,7 @@ ${deep(pg.deep)}
 ${pg.sections.some((s) => s.t === 'clock') ? '<script src="clock.js" defer></script>\n' : ''}${IG_SCRIPT()}
 </body></html>
 `;
-  fs.writeFileSync(path.join(OUT, pg.slug + '.html'), await addSizes(html, path.resolve(MEDIA, '../..')));
+  fs.writeFileSync(path.join(OUT, pg.slug + '.html'), seoize(await addSizes(html, path.resolve(MEDIA, '../..')), pg.slug + '.html'));
   console.log('built', pg.slug);
 }
 
@@ -173,7 +174,7 @@ ${footer}
 ${IG_SCRIPT('/')}
 </body></html>
 `;
-  fs.writeFileSync(path.join(OUT, '404.html'), html404);
+  fs.writeFileSync(path.join(OUT, '404.html'), seoize(html404, '404.html'));
   console.log('built 404');
 }
 
@@ -192,7 +193,7 @@ ${headMeta({ title: docTitle, desc, file: 'contact.html', image: 'contact' })}
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="work.css">
 ${IG_HEAD()}
-<style>main.ct{padding-top:calc(var(--head,76px) + 56px)}.ct .end{margin-top:0}.ct .foot{min-height:calc(100vh - var(--head,76px) - 56px)}</style>
+<style>.ct .foot h1{color:var(--pink);font-size:clamp(44px,5.4vw,88px);line-height:.94;letter-spacing:-.045em;max-width:13ch;margin:0}main.ct{padding-top:calc(var(--head,76px) + 56px)}.ct .end{margin-top:0}.ct .foot{min-height:calc(100vh - var(--head,76px) - 56px)}</style>
 <!-- GoatCounter: çerezsiz ziyaret sayımı, kişisel veri tutmaz -->
 <script>window.goatcounter = { path: function (p) { return location.host + p } }</script>
 <script data-goatcounter="https://ufuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -204,6 +205,6 @@ ${footer}
 ${IG_SCRIPT()}
 </body></html>
 `;
-  fs.writeFileSync(path.join(OUT, 'contact.html'), htmlC);
+  fs.writeFileSync(path.join(OUT, 'contact.html'), seoize(htmlC.replace(/<h2>(Tell me[^<]*)<\/h2>/, '<h1>$1</h1>'), 'contact.html'));
   console.log('built contact');
 }

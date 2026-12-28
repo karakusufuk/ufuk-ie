@@ -27,7 +27,7 @@ const TITLES = {
   'lear.html': 'New homes website design: Lear · ufuk.ie',
   'ashgrove.html': 'Hotel website design: Ashgrove · ufuk.ie',
 };
-const LINKS = [['/websites.html', 'Websites'], ['/web-design-dublin.html', 'Web design Dublin'], ['/web-design-kildare.html', 'Web design Kildare'], ['/articles/', 'Articles'], ['/faq.html', 'Questions'], ['/privacy.html', 'Privacy']];
+const LINKS = [['/websites.html', 'Websites'], ['/web-design-dublin.html', 'Web design Dublin'], ['/web-design-kildare.html', 'Web design Kildare'], ['/articles/', 'Articles'], ['/faq.html', 'Questions'], ['/privacy.html', 'Privacy'], ['https://www.facebook.com/profile.php?id=61597868294319', 'Facebook']];
 const more = `<nav class="more" aria-label="More pages" style="display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px;font-size:15px">${LINKS.map(([h, t]) => `<a style="color:inherit" href="${h}">${t}</a>`).join('')}</nav>`;
 const ldTag = (o) => `<script type="application/ld+json" data-seo>${JSON.stringify(o)}</script>`;
 const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) });
@@ -43,7 +43,8 @@ const PROJECTS = ['kus', 'master-id', 'passpath', 'match-id', 'sortid', 'relayid
 export function seoize(html, file) {
   if (TITLES[file]) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(TITLES[file])}</title>`).replace(/(property="og:title" content=")[^"]*/, `$1${esc(TITLES[file])}`);
   html = html.replace(/(<meta (?:name="description"|property="og:description") content=")([^"]*)/g, (m, a, d) => a + shorten(d));
-  if (!html.includes('class="more"')) {
+  if (html.includes('class="more"')) html = html.replace(/<nav class="more"[\s\S]*?<\/nav>/, () => more);
+  else {
     if (html.includes('<div class="base">')) html = html.replace('<div class="base">', `${more}\n  <div class="base">`);
     else if (html.includes('<div class="foot">')) html = html.replace('<div class="foot">', `<div style="padding-top:64px">${more}</div>\n  <div class="foot">`);
     else if (html.includes('</footer>')) html = html.replace('</footer>', `${more}</footer>`);

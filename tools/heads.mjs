@@ -15,7 +15,7 @@ const pages = {
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Ufuk Karakuş', jobTitle: 'Designer and developer', url: `${SITE}/`, address: { '@type': 'PostalAddress', addressCountry: 'IE' }, sameAs: ['https://www.instagram.com/ufukkarakus/'] },
+    { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Ufuk Karakuş', jobTitle: 'Designer and developer', url: `${SITE}/`, address: { '@type': 'PostalAddress', addressCountry: 'IE' }, sameAs: ['https://www.instagram.com/ufukkarakus/', 'https://www.facebook.com/profile.php?id=61597868294319'] },
     { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'ufuk.ie', url: `${SITE}/`, publisher: { '@id': `${SITE}/#business` } },
     { '@type': 'ProfessionalService', '@id': `${SITE}/#business`, name: 'ufuk.ie', url: `${SITE}/`, logo: `${SITE}/apple-touch-icon.png`, image: `${SITE}/img/og/index.jpg`, founder: { '@id': `${SITE}/#person` }, areaServed: [{ '@type': 'Country', name: 'Ireland' }, { '@type': 'Continent', name: 'Europe' }], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', availableLanguage: ['English', 'Turkish'] } },
   ],

@@ -6,7 +6,7 @@ import { pages } from './content.mjs';
 import { pages as seoPages, articles } from './seo-content.mjs';
 
 const site = path.join(path.dirname(new URL(import.meta.url).pathname), '../site');
-const urls = ['', 'work.html', 'about.html', 'contact.html', 'kus.html', 'master-id.html', 'passpath.html', 'match-id.html', 'sortid.html', 'relayid.html', 'tipid.html', ...pages.map((p) => p.slug + '.html'), 'privacy.html', 'apps.html', ...seoPages.map((p) => p.file), ...['dublin','waterford','drogheda','kilkenny','sligo','dundalk','athlone','naas','wexford','bray','navan'].map((c) => `web-design-${c}.html`), 'articles/', ...articles.map((a) => `articles/${a.slug}.html`)];
+const urls = ['', 'work.html', 'about.html', 'contact.html', 'kus.html', 'master-id.html', 'passpath.html', 'match-id.html', 'sortid.html', 'relayid.html', 'tipid.html', ...pages.map((p) => p.slug + '.html'), 'privacy.html', 'apps.html', ...seoPages.map((p) => p.file), ...['dublin','cork','galway','limerick','kildare','waterford','drogheda','kilkenny','sligo','dundalk','athlone','naas','wexford','bray','navan'].map((c) => `web-design-${c}.html`), 'articles/', ...articles.map((a) => `articles/${a.slug}.html`)];
 const git = (...a) => execFileSync('git', a, { cwd: site, encoding: 'utf8' }).trim();
 const today = new Date().toLocaleDateString('sv-SE');
 const mod = (u) => { const f = u === '' ? 'index.html' : u.endsWith('/') ? u + 'index.html' : u; return git('status', '--porcelain', '--', f) ? today : git('log', '-1', '--format=%cs', '--', f) || today; };

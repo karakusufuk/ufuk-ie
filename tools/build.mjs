@@ -20,6 +20,8 @@ async function measure() {
 }
 await measure();
 
+// Draft completion dates as given by Ufuk (29.12.2026).
+const DRAFTED = {brennock: '10 March 2026', reilly: '4 April 2026', bawn: '2 May 2026', fennel: '25 May 2026', kenilworth: '21 June 2026', garvey: '16 July 2026', tierney: '13 August 2026', midland: '5 September 2026', monument: '1 October 2026', lear: '29 October 2026', ashgrove: '22 November 2026'};
 const OUT = process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), '../site');
 fs.mkdirSync(OUT, { recursive: true });
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -127,7 +129,7 @@ ${pg.sections.map((s) => section(s, pg.slug)).join('\n\n')}
 
 ${deep(pg.deep)}
 
-<section class="closing wrap"><p>${esc(pg.closing || 'Every screen on this page is a recording of the live site.')}${pg.slug === 'companyid' ? '' : '<small class="ex">Example project, not client work.</small>'}</p><a class="btn" href="${pg.live}" target="_blank" rel="noopener">Visit the live site</a></section>
+<section class="closing wrap"><p>${esc(pg.closing || 'Every screen on this page is a recording of the live site.')}${pg.slug === 'companyid' ? '' : `<small class="ex">Example project, not client work.${DRAFTED[pg.slug] ? ' Draft completed ' + DRAFTED[pg.slug] + '.' : ''}</small>`}</p><a class="btn" href="${pg.live}" target="_blank" rel="noopener">Visit the live site</a></section>
 <section class="next wrap" aria-label="Next project"><a href="${pg.next.slug}.html"><div><small>Next project</small><b>${esc(pg.next.name)}</b><span>${esc(pg.next.sub)}</span></div>${`<div class="frame"><img src="${pg.next.img}" alt="" loading="lazy"></div>`}</a></section>
 </main>
 

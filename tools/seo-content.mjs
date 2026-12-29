@@ -6,7 +6,7 @@ export const pages = [
   { file: 'websites.html', crumb: 'Websites', title: 'Website design and development in Ireland · ufuk.ie',
     desc: 'One person designs your website, builds it and puts it live. Based in Celbridge, Co. Kildare, working with businesses across Ireland.',
     h1: 'A website has one job: to bring in work.',
-    lead: 'I design and build websites for businesses in Ireland. One person does the research, the design and the code, so nothing gets lost in a handover.',
+    lead: 'I design and build websites for businesses in Ireland. One person does the research, the design and the code, so nothing gets lost in a handover. <strong>No template websites.</strong>',
     rows: [
       ['What I build', '<p>Business websites, ordering and booking flows, staff apps and the systems behind them. The <a href="/work.html">work page</a> shows them screen by screen.</p>'],
       ['How it goes', '<p>First the question your customer arrives with. Then the pages that answer it, designed screen by screen, then built and put live. You talk to the person doing the work at every step.</p>'],
@@ -17,7 +17,7 @@ export const pages = [
   { file: 'web-design-dublin.html', crumb: 'Web design Dublin', title: 'Web design Dublin: one designer who also builds · ufuk.ie',
     desc: 'Web design for Dublin businesses from one person who designs and builds. Based next door in Celbridge. Ask for a price for your job.',
     h1: 'Web design for Dublin businesses, without the handover.',
-    lead: 'I am based in Celbridge, just outside Dublin. The person you explain your business to is the person who designs the site and writes the code.',
+    lead: 'I am based in Celbridge, just outside Dublin. The person you explain your business to is the person who designs the site and writes the code. <strong>No template websites.</strong>',
     rows: [
       ['Start from the question', '<p>A patient wants to know what a treatment involves. A buyer wants to know whether you carry their load. A good Dublin business site answers that first, before it talks about the company.</p>'],
       ['By trade', '<p>Dentists: <a href="/fennel.html">treatments explained before the chair</a>. Vets: <a href="/kenilworth.html">small, warm and quick to reach</a>. Solicitors: <a href="/garvey.html">the client’s story first</a>. Recruitment: <a href="/tierney.html">jobs that read like shifts</a>. Estate agents: <a href="/monument.html">neighbourhoods and homes</a>.</p>'],
@@ -27,7 +27,7 @@ export const pages = [
   { file: 'web-design-kildare.html', crumb: 'Web design Kildare', title: 'Web designer in Celbridge, Co. Kildare · ufuk.ie',
     desc: 'Web design in Kildare from a designer and developer based in Celbridge. Websites for local trades, clinics, firms and growers.',
     h1: 'A web designer in Celbridge, Co. Kildare.',
-    lead: 'Celbridge is my base. For a business in Celbridge, Maynooth, Leixlip, Naas or Newbridge, the person building the site is close by.',
+    lead: 'Celbridge is my base. For a business in Celbridge, Maynooth, Leixlip, Naas or Newbridge, the person building the site is close by. <strong>No template websites.</strong>',
     rows: [
       ['For local firms', '<p>Most people find a local business on a phone, mid-task. They need what you do, where you are, when you are open and one button to reach you. That comes first on every page.</p>'],
       ['Beyond a brochure', '<p>If your day runs on phone calls and spreadsheets, the site can take orders, quotes or bookings. See <a href="/bawn.html">a grower that takes orders by delivery date</a> and <a href="/reilly.html">a machine dealer that starts from the part</a>.</p>'],

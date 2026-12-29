@@ -127,7 +127,7 @@ ${pg.sections.map((s) => section(s, pg.slug)).join('\n\n')}
 
 ${deep(pg.deep)}
 
-<section class="closing wrap"><p>${esc(pg.closing || 'Every screen on this page is a recording of the live site.')}</p><a class="btn" href="${pg.live}" target="_blank" rel="noopener">Visit the live site</a></section>
+<section class="closing wrap"><p>${esc(pg.closing || 'Every screen on this page is a recording of the live site.')}${pg.slug === 'companyid' ? '' : '<small class="ex">Example project, not client work.</small>'}</p><a class="btn" href="${pg.live}" target="_blank" rel="noopener">Visit the live site</a></section>
 <section class="next wrap" aria-label="Next project"><a href="${pg.next.slug}.html"><div><small>Next project</small><b>${esc(pg.next.name)}</b><span>${esc(pg.next.sub)}</span></div>${`<div class="frame"><img src="${pg.next.img}" alt="" loading="lazy"></div>`}</a></section>
 </main>
 

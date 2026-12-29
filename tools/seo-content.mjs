@@ -10,7 +10,7 @@ export const pages = [
     rows: [
       ['What I build', '<p>Business websites, ordering and booking flows, staff apps and the systems behind them. The <a href="/work.html">work page</a> shows them screen by screen.</p>'],
       ['How it goes', '<p>First the question your customer arrives with. Then the pages that answer it, designed screen by screen, then built and put live. You talk to the person doing the work at every step.</p>'],
-      ['What it costs', '<p>There is no single price, because a five-page site and an ordering system are different jobs. Tell me what you need and you get a figure for that job. <a href="/articles/website-cost-ireland.html">What moves the price</a>.</p>'],
+      ['What it costs', '<p>There is no single price, because a five-page site and an ordering system are different jobs. Tell me what you need and you get a figure for that job. <a href="/articles/website-cost-ireland.html">What moves the price</a>.</p><p><small>Prices from €999.</small></p>'],
       ['See it by trade', '<p><a href="/fennel.html">A dental clinic</a> · <a href="/kenilworth.html">A vet</a> · <a href="/garvey.html">A law firm</a> · <a href="/brennock.html">A haulier</a> · <a href="/midland.html">A car dealer</a> · <a href="/monument.html">An estate agent</a> · <a href="/ashgrove.html">A country house hotel</a></p>'],
       ['Where', '<p><a href="/web-design-kildare.html">Kildare and Celbridge</a> · <a href="/web-design-dublin.html">Dublin</a>. The rest of Ireland and Europe by call and message, in English or Turkish.</p>'],
     ] },
@@ -21,7 +21,7 @@ export const pages = [
     rows: [
       ['Start from the question', '<p>A patient wants to know what a treatment involves. A buyer wants to know whether you carry their load. A good Dublin business site answers that first, before it talks about the company.</p>'],
       ['By trade', '<p>Dentists: <a href="/fennel.html">treatments explained before the chair</a>. Vets: <a href="/kenilworth.html">small, warm and quick to reach</a>. Solicitors: <a href="/garvey.html">the client’s story first</a>. Recruitment: <a href="/tierney.html">jobs that read like shifts</a>. Estate agents: <a href="/monument.html">neighbourhoods and homes</a>.</p>'],
-      ['What you get', '<p>Research, design and build. A site that works on a phone, loads quickly, and is set up so Google and Bing can read it.</p>'],
+      ['What you get', '<p>Research, design and build. A site that works on a phone, loads quickly, and is set up so Google and Bing can read it.</p><p><small>Prices from €999.</small></p>'],
       ['Next step', '<p>Send a message with your business name and what the site should do. If you have a site already, send the address.</p>'],
     ] },
   { file: 'web-design-kildare.html', crumb: 'Web design Kildare', title: 'Web designer in Celbridge, Co. Kildare · ufuk.ie',
@@ -32,7 +32,7 @@ export const pages = [
       ['For local firms', '<p>Most people find a local business on a phone, mid-task. They need what you do, where you are, when you are open and one button to reach you. That comes first on every page.</p>'],
       ['Beyond a brochure', '<p>If your day runs on phone calls and spreadsheets, the site can take orders, quotes or bookings. See <a href="/bawn.html">a grower that takes orders by delivery date</a> and <a href="/reilly.html">a machine dealer that starts from the part</a>.</p>'],
       ['Grants', '<p>Kildare businesses can ask their Local Enterprise Office about digital grants. A bespoke website is normally not covered. <a href="/articles/grow-digital-voucher-website.html">Read what is and is not</a>.</p>'],
-      ['Next step', '<p>Send a message with your business name and what you want the site to do.</p>'],
+      ['Next step', '<p>Send a message with your business name and what you want the site to do.</p><p><small>Prices from €999.</small></p>'],
     ] },
   { file: 'faq.html', crumb: 'Questions', title: 'Questions about getting a website built · ufuk.ie',
     desc: 'Who does the work, what you need to start, price, grants, legal basics and search: short answers before you ask for a website.',
@@ -41,7 +41,7 @@ export const pages = [
     rows: [
       ['Who does the work?', '<p>I do. One person designs, builds and puts the site live. AI tools help with speed; every decision is mine.</p>'],
       ['What do I need to start?', '<p>Your business name, what you sell, who buys it and what the site should make them do. Photos and text help, and we can sort out what is missing.</p>'],
-      ['What will it cost?', '<p>It depends on the pages and on what the site has to do. You get a figure for your job. <a href="/articles/website-cost-ireland.html">What moves the price</a>.</p>'],
+      ['What will it cost?', '<p>It depends on the pages and on what the site has to do. You get a figure for your job. <a href="/articles/website-cost-ireland.html">What moves the price</a>.</p><p><small>Prices from €999.</small></p>'],
       ['Will I be first on Google?', '<p>Nobody can promise that. The site can be built so search engines read it properly, and then content and links from other sites do the slow part.</p>'],
       ['Do you work outside Kildare?', '<p>Yes, across Ireland and Europe, in English or Turkish.</p>'],
       ['Do I need a cookie banner?', '<p>Only for some cookies. <a href="/articles/cookie-banner-ireland.html">How to tell</a>.</p>'],

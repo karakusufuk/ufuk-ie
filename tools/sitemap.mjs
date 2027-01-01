@@ -11,5 +11,5 @@ const git = (...a) => execFileSync('git', a, { cwd: site, encoding: 'utf8' }).tr
 const today = new Date().toLocaleDateString('sv-SE');
 const mod = (u) => { const f = u === '' ? 'index.html' : u.endsWith('/') ? u + 'index.html' : u; return git('status', '--porcelain', '--', f) ? today : git('log', '-1', '--format=%cs', '--', f) || today; };
 const list = [...new Set(urls)];
-fs.writeFileSync(path.join(site, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((u) => `  <url><loc>https://ufuk.ie/${u}</loc><lastmod>${mod(u)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(site, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((u) => `  <url><loc>https://ufuk.ie/${u === 'apps.html' ? 'apps' : u}</loc><lastmod>${mod(u)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`sitemap.xml: ${list.length} urls`);

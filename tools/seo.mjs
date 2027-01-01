@@ -11,10 +11,10 @@ const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '../site');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const TITLES = {
-  'index.html': 'Web designer and developer in Kildare · Ufuk Karakuş',
+  'index.html': 'Web designer in Dublin and Kildare · Ufuk Karakuş',
   'work.html': 'Work: websites, apps and systems · ufuk.ie',
-  'about.html': 'About Ufuk, web designer in Celbridge · ufuk.ie',
-  'contact.html': 'Contact a web designer in Kildare · ufuk.ie',
+  'about.html': 'About Ufuk, web designer in Celbridge, near Dublin · ufuk.ie',
+  'contact.html': 'Contact a web designer in Dublin and Kildare · ufuk.ie',
   'brennock.html': 'Haulage website design: Brennock · ufuk.ie',
   'reilly.html': 'Engineering website design: Reilly · ufuk.ie',
   'bawn.html': 'B2B grower website design: Bawn · ufuk.ie',

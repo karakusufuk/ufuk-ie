@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages, articles, SOURCES, CHECKED, ISO } from './seo-content.mjs';
+import { FOOTER_TOOL, footerToolMain, footerToolLd } from './small-print.mjs';
 
 const SITE = 'https://ufuk.ie';
 const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '../site');
@@ -112,6 +113,11 @@ const rows = (r) => r.map(([h, b]) => `<section class="row"><h2>${h}</h2><div>${
 
 function write(rel, html) { const f = path.join(site, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
 
+function stub(file) {
+  const slug = file.replace('.html', '');
+  write(`${slug}/index.html`, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>ufuk.ie</title>\n<script>location.replace('/${slug}' + location.search + location.hash);</script>\n<meta http-equiv="refresh" content="0; url=/${slug}">\n<link rel="canonical" href="${SITE}/${file}">\n<meta name="robots" content="noindex">\n</head><body>\n<p><a href="/${slug}">ufuk.ie/${slug}</a></p>\n</body></html>\n`);
+}
+
 function main() {
   write('seo.css', CSS + '\n');
   for (const p of pages) {
@@ -119,13 +125,14 @@ function main() {
     const graph = [crumbs([['Home', '/'], [p.crumb, url]])];
     if (p.file === 'websites.html') graph.push({ '@type': 'Service', serviceType: 'Website design and development', provider: { '@id': `${SITE}/#business` }, areaServed: 'Ireland', url: SITE + url });
     write(p.file, doc({ url, title: p.title, desc: p.desc, ld: { '@context': 'https://schema.org', '@graph': graph }, main: `${head(`<a href="/">Home</a> / ${p.crumb}`, p.h1, p.lead)}\n${rows(p.rows)}\n<p class="note">Updated ${CHECKED}.</p>` }));
-    const slug = p.file.replace('.html', '');
-    write(`${slug}/index.html`, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>ufuk.ie</title>\n<script>location.replace('/${slug}' + location.search + location.hash);</script>\n<meta http-equiv="refresh" content="0; url=/${slug}">\n<link rel="canonical" href="${SITE}/${p.file}">\n<meta name="robots" content="noindex">\n</head><body>\n<p><a href="/${slug}">ufuk.ie/${slug}</a></p>\n</body></html>\n`);
+    stub(p.file);
   }
+  write(FOOTER_TOOL.file, doc({ url: '/' + FOOTER_TOOL.file, title: FOOTER_TOOL.title, desc: FOOTER_TOOL.desc, ld: footerToolLd(SITE, crumbs), main: footerToolMain(head, rows) }));
+  stub(FOOTER_TOOL.file);
   const how = `Written with AI assistance and checked against the sources linked on ${CHECKED}. General information, not legal or grant advice; confirm with the official body before you act. ufuk.ie is independent of every organisation named.`;
   write('articles/index.html', doc({ url: '/articles/', title: 'Articles: websites for Irish small businesses · ufuk.ie', desc: 'Short, sourced answers for Irish small businesses about websites: cost, law, cookies, domains, grants and search.',
     ld: { '@context': 'https://schema.org', '@graph': [crumbs([['Home', '/'], ['Articles', '/articles/']])] },
-    main: `${head('<a href="/">Home</a> / Articles', 'Straight answers about business websites.', 'One question per page, the answer in the first line.')}\n<ol class="list">${articles.map((a) => `<li><a href="/articles/${a.slug}.html"><b>${a.q}</b></a></li>`).join('')}</ol>\n<p class="note">${how}</p>` }));
+    main: `${head('<a href="/">Home</a> / Articles', 'Straight answers about business websites.', 'One question per page, the answer in the first line.')}\n<ol class="list">${articles.map((a) => `<li><a href="/articles/${a.slug}.html"><b>${a.q}</b></a></li>`).join('')}</ol>\n${rows([['Free tool', `<p><a href="/${FOOTER_TOOL.file}">Website footer generator</a>: the legal details an Irish business website has to show, written out for you.</p>`]])}\n<p class="note">${how}</p>` }));
   articles.forEach((a, i) => {
     const url = `/articles/${a.slug}.html`;
     const next = articles[(i + 1) % articles.length];
